@@ -1,0 +1,85 @@
+﻿
+@model List<SkillLinkApp.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<div class="container mt-4">
+    <h2>My Service Requests</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p>You haven't created any service requests yet.</p>
+    }
+    else
+    {
+        @foreach (var request in Model)
+        {
+            <div class="card mb-3 p-3">
+                <h5>@request.ServiceName</h5>
+
+                <p><strong>Description:</strong> @request.Description</p>
+
+                <p><strong>Address:</strong> @request.ServiceAddress</p>
+
+                <p>
+                    <strong>Preferred Date:</strong>
+                    @(request.PreferredDate?.ToString("dd MMM yyyy") ?? "Not specified")
+                </p>
+
+                <p>
+                    <strong>Preferred Time:</strong>
+                    @(request.PreferredTime?.ToString(@"hh\:mm") ?? "Not specified")
+                </p>
+
+                <p><strong>Status:</strong> @request.Status</p>
+
+                <a asp-controller="Customer"
+                   asp-action="Offers"
+                   asp-route-requestId="@request.Id"
+                   class="btn btn-success">
+                    View Offers
+                </a>
+            </div>
+        }
+    }
+</div>
+
+
+@section selected {
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow ">
+        <div style="background-color:#183B32;   " class="container-fluid w-100">
+            <a class="navbar-brand ms-3" asp-area="" asp-controller="" asp-action="Home" style="color:white;font-weight:bold;font-size:20px ">SkillLink</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="Customer" asp-action="Home">Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="Customer" asp-action="Requests" style="color:white;font-weight:bold; font-size:16px">                            <span class="badge  text-light " style="background-color:#D9E8AE;color:white;font-weight:bold;font-size:14px">Requests</span>
+</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="Customer" asp-action="MyBookings" style=" color:white;font-weight:bold; font-size:16px">My Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="Customer" asp-action="Profile" style="color:white;font-weight:bold; font-size:16px">Profile</a>
+                    </li>
+                    <li class="nav-item ms-auto">
+                        <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                            <button type="submit" class="nav-link text-light"
+                                    style="color:white; font-weight:bold; font-size:16px; background:none; border:none;">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+}

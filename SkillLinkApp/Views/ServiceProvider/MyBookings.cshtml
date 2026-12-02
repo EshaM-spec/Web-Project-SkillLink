@@ -1,27 +1,196 @@
-﻿@section selected {
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow ">
-        <div style="background-color:#183B32;   " class="container-fluid w-100">
-            <a class="navbar-brand ms-3" asp-area="" asp-controller="Customer" asp-action="Home" style="color:white;font-weight:bold;font-size:20px ">SkillLink</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+﻿@model List<SkillLinkApp.Models.ProviderBookingViewModel>
+
+<div class="container mt-5">
+
+    <h2>My Bookings</h2>
+    <p class="text-muted">Manage your confirmed customer bookings.</p>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info mt-4">
+            You don't have any confirmed bookings yet.
+        </div>
+    }
+    else
+    {
+        @foreach (var booking in Model)
+        {
+            <div class="card shadow-sm mb-4 p-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">@booking.ServiceName</h5>
+
+                    @if (booking.BookingStatus == "Confirmed")
+                    {
+                        <span class="badge bg-primary rounded-pill px-3 py-2">
+                            Confirmed
+                        </span>
+                    }
+                    else if (booking.BookingStatus == "InProgress")
+                    {
+                        <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+                            In Progress
+                        </span>
+                    }
+                    else if (booking.BookingStatus == "AwaitingCustomerConfirmation")
+                    {
+                        <span class="badge bg-info text-dark rounded-pill px-3 py-2">
+                            Awaiting Customer Confirmation
+                        </span>
+                    }
+                    else if (booking.BookingStatus == "Completed")
+                    {
+                        <span class="badge bg-success rounded-pill px-3 py-2">
+                            Completed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary rounded-pill px-3 py-2">
+                            @booking.BookingStatus
+                        </span>
+                    }
+                </div>
+
+                <hr />
+
+                <h6>Request Details</h6>
+
+                <p><strong>Description:</strong> @booking.Description</p>
+
+                <p><strong>Service Address:</strong> @booking.ServiceAddress</p>
+
+                <p>
+                    <strong>Requested Date:</strong>
+                    @(booking.PreferredDate?.ToString("dd MMM yyyy") ?? "Not specified")
+                </p>
+
+                <p>
+                    <strong>Preferred Time:</strong>
+                    @(booking.PreferredTime?.ToString(@"hh\:mm") ?? "Not specified")
+                </p>
+
+                <p>
+                    <strong>Posted On:</strong>
+                    @booking.CreatedAt.ToString("dd MMM yyyy")
+                </p>
+
+                <hr />
+
+                <h6>Customer Details</h6>
+
+                <p><strong>Name:</strong> @booking.CustomerName</p>
+
+                <p><strong>Phone:</strong> @booking.CustomerPhone</p>
+
+                <p>
+                    <strong>Location:</strong>
+                    @booking.CustomerCity, @booking.CustomerCountry
+                </p>
+
+                <hr />
+
+                <h6>Offer Details</h6>
+
+                <p>
+                    <strong>Your Offered Price:</strong>
+                    Rs. @booking.PriceOffer
+                </p>
+
+                <p>
+                    <strong>Your Message:</strong>
+                    @(string.IsNullOrWhiteSpace(booking.Message)
+                        ? "No message"
+                        : booking.Message)
+                </p>
+
+            </div>
+        }
+    }
+
+</div>
+
+@section selected {
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow">
+        <div style="background-color:#183B32;" class="container-fluid w-100">
+
+            <a class="navbar-brand ms-3"
+               asp-controller="ServiceProvider"
+               asp-action="Home"
+               style="color:white;font-weight:bold;font-size:20px">
+                SkillLink
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target=".navbar-collapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
+
                     <li class="nav-item">
-                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="ServiceProvider" asp-action="Home">Home</a>
+                        <a class="nav-link text-light ms-3"
+                           asp-controller="ServiceProvider"
+                           asp-action="Home">
+                            Home
+                        </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="ServiceProvider" asp-action="Requests" style="color:white;font-weight:bold; font-size:16px">Requests</a>
+                        <a class="nav-link text-light ms-3"
+                           asp-controller="ServiceProvider"
+                           asp-action="Requests">
+                            Requests
+                        </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="ServiceProvider" asp-action="MyBookings" style=" color:white;font-weight:bold; font-size:16px"><span class="badge  text-light " style="background-color:#D9E8AE;color:white;font-weight:bold;font-size:14px">My Bookings</span></a>
+                        <a class="nav-link text-light ms-3"
+                           asp-controller="ServiceProvider"
+                           asp-action="MyBookings">
+                            <span class="badge text-light"
+                                  style="background-color:#D9E8AE;font-weight:bold;font-size:14px">
+                                My Bookings
+                            </span>
+                        </a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link text-light ms-3" asp-area="" asp-controller="ServiceProvider" asp-action="Profile" style="color:white;font-weight:bold; font-size:16px">Profile</a>
+                        <a class="nav-link text-light ms-3"
+                           asp-controller="ServiceProvider"
+                           asp-action="Profile">
+                            Profile
+                        </a>
                     </li>
+
                 </ul>
             </div>
         </div>
     </nav>
+}
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+
+<script>
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/OfferHub")
+        .build();
+
+    connection.on("OfferAccepted", function (message) {
+        alert(message);
+        location.reload();
+    });
+
+    connection.on("OfferRejected", function (message) {
+        alert(message);
+        location.reload();
+    });
+
+    connection.start()
+        .catch(function (err) {
+            console.error(err.toString());
+        });
+</script>
 }

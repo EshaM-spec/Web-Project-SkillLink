@@ -1,35 +1,92 @@
-﻿@model List<SkillLinkApp.Models.CustomerOfferViewModel>
-<html>
-    <body>
-    <div class="container mt-5">
-        <h3>Received Offers</h3>
+﻿
+@model List<SkillLinkApp.Models.CustomerOfferViewModel>
 
-        @if (Model == null || !Model.Any())
+<div class="container mt-5">
+    <h3>Received Offers</h3>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p>No offers have been submitted yet.</p>
+    }
+    else
+    {
+        @foreach (var offer in Model)
         {
-            <p>No offers have been submitted yet.</p>
+            <div class="card p-3 mb-3">
+
+                <h5>@offer.WorkerName</h5>
+
+                <p>Price: Rs. @offer.PriceOffer</p>
+                <p>Proposed Time: @offer.ProposedTime</p>
+                <p>Estimated Duration: @offer.EstimatedDuration minutes</p>
+                <p>Message: @offer.Message</p>
+                <p>Status: @offer.Status</p>
+
+                @if (offer.Status == "Requested")
+                {
+                    <div class="d-flex gap-2">
+
+                        <form asp-controller="Customer"
+                              asp-action="AcceptOffer"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="offerId"
+                                   value="@offer.OfferId" />
+
+                            <input type="hidden" name="requestId"
+                                   value="@offer.RequestId" />
+
+                            <button type="submit" class="btn btn-success">
+                                Accept
+                            </button>
+                        </form>
+
+                        <form asp-controller="Customer"
+                              asp-action="RejectOffer"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="offerId"
+                                   value="@offer.OfferId" />
+
+                            <input type="hidden" name="requestId"
+                                   value="@offer.RequestId" />
+
+                            <button type="submit" class="btn btn-danger">
+                                Reject
+                            </button>
+                        </form>
+
+                    </div>
+                }
+            </div>
         }
-        else
-        {
-            @foreach (var offer in Model)
-            {
-                <div class="card p-3 mb-3">
-                    <h5>@offer.WorkerName</h5>
+    }
+</div>
 
-                    <p>Price: Rs. @offer.PriceOffer</p>
+@section Scripts {
 
-                    <p>Proposed Time: @offer.ProposedTime</p>
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
 
-                    <p>Estimated Duration: @offer.EstimatedDuration minutes</p>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/OfferHub")
+            .build();
 
-                    <p>Message: @offer.Message</p>
+        connection.on("ReceiveOffer", function (message) {
+         //   alert(message);
+            location.reload();
+        });
 
-                    <p>Status: @offer.Status</p>
-                </div>
-            }
-        }
-    </div>
-    </body>
-</html>
+        connection.start()
+            .catch(function (err) {
+                console.error(err.toString());
+            });
+    </script>
+}
 
 
 @section selected {
@@ -59,3 +116,5 @@
         </div>
     </nav>
 }
+
+

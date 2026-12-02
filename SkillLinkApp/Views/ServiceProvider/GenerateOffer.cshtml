@@ -27,32 +27,25 @@
                            value="@Model.ServiceName"
                            readonly />
                 </div>
-
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label asp-for="PreferredDate" class="form-label">
-                            Requested Date
-                        </label>
+                        <label class="form-label">Requested Date</label>
 
-                        <input asp-for="PreferredDate"
-                               type="text"
-                               value="@Model.PreferredDate?.ToString("dd MMM yyyy")"
+                        <input type="text"
                                class="form-control"
+                               value="@(Model.PreferredDate?.ToString("dd MMM yyyy"))"
                                readonly />
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label asp-for="PreferredTime" class="form-label">
-                            Customer's Preferred Time
-                        </label>
+                        <label class="form-label">Customer's Preferred Time</label>
 
                         <input type="text"
-                               value="@Model.PreferredTime?.ToString(@"hh\:mm")"
                                class="form-control"
+                               value="@(Model.PreferredTime?.ToString(@"hh\:mm"))"
                                readonly />
                     </div>
                 </div>
-
                 <hr />
 
                 <h5>Your Offer Details</h5>

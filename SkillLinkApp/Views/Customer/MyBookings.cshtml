@@ -47,16 +47,7 @@
                         <strong>Requested on:</strong>
                         @booking.CreatedAt.ToString("dd MMM yyyy")
                     </p>
-                    @if (booking.Status == "Pending")
-                    {
-                        <a asp-controller="Customer"
-                           asp-action="Offers"
-                           asp-route-requestId="@booking.RequestId"
-                           class="btn"
-                           style="background-color:#183B32; color:white;">
-                            View Offers
-                        </a>
-                    }
+                    
                 </div>
             }
         }

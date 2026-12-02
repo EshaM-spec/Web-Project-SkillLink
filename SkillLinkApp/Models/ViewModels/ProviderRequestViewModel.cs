@@ -1,4 +1,5 @@
-﻿namespace SkillLinkApp.Models
+﻿
+namespace SkillLinkApp.Models
 {
     public class ProviderRequestViewModel
     {
@@ -11,5 +12,7 @@
         public DateTime CreatedAt { get; set; }
         public string? CustomerCity { get; set; }
         public string? CustomerCountry { get; set; }
+
+        public string? ProviderOfferStatus { get; set; }
     }
 }
